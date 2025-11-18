@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goods Scanner App</title>
+  <style>
+      body {
+      font-family: 'Arial', sans-serif;
+      padding: 20px;
+      background-color: rgb(19, 20, 20);
+      background-position: center;
+      background-image: url(FRUITS.jpeg );
+    }
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .goods-list { margin-top: 20px; border-collapse: collapse; width: 100%; }
+    .goods-list th, .goods-list td { border: 1px solid #5c5959; padding: 8px; }
+    .goods-list th { background: #bd0808; }
+    #total { font-size: 1.3em; margin-top: 20px; font-weight: bold; }  
+    body 
+  </style>
+  <body>
+</body>
+</head>
+<body>
+  <h1>Online Goods Scanner</h1>
+  <!-- Manual entry -->
+  <input type="text" id="barcode" placeholder="Enter/Scan Barcode">
+  <input type="text" id="name" placeholder="Enter Item Name">
+  <input type="number" id="price" placeholder="Enter Price">
+  <button onclick="addItem()">Add Item</button>
+
+  <!-- Future camera scanner -->
+  <div id="scanner-container"></div>
+
+
+  <!-- Table of goods -->
+  <table class="goods-list" id="goodsTable">
+    <tr>
+      <th>Barcode</th>
+      <th>Item Name</th>
+      <th>Price</th>
+    </tr>
+  </table>
+
+  <!-- Total -->
+  <p id="total">Total: R0.00</p>
+
+  <script>
+    let total = 0;
+
+    function addItem() {
+      const barcode = document.getElementById('barcode').value;
+      const name = document.getElementById('name').value;
+      const price = parseFloat(document.getElementById('price').value);
+
+      if (!barcode || !name || isNaN(price)) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+
+      // Add row to table
+      const table = document.getElementById("goodsTable");
+      const row = table.insertRow(-1);
+      row.insertCell(0).innerText = barcode;
+      row.insertCell(1).innerText = name;
+      row.insertCell(2).innerText = "R" + price.toFixed(2);
+
+      // Update total
+      total += price;
+      document.getElementById("total").innerText = "Total: R" + total.toFixed(2);
+
+      // Clear inputs
+      document.getElementById('barcode').value = "";
+      document.getElementById('name').value = "";
+      document.getElementById('price').value = "";
+    }
+  </script>
+</body>
+</html>

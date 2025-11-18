@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Banking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #66a6ff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #558de8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Online Banking</h2>
+    
+    <h3>Register</h3>
+    <input type="text" id="regID" placeholder="Enter ID"><br>
+    <input type="password" id="regPass" placeholder="Enter Password"><br>
+    <button onclick="registerUser()">Register</button>
+    
+    <h3>Login</h3>
+    <input type="text" id="loginID" placeholder="Enter ID"><br>
+    <input type="password" id="loginPass" placeholder="Enter Password"><br>
+    <button onclick="loginUser()">Login</button>
+    
+    <p id="message"></p>
+  </div>
+
+  <script>
+    async function registerUser() {
+      let id = document.getElementById("regID").value;
+      let password = document.getElementById("regPass").value;
+
+      let response = await fetch("http://localhost:8080/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: id=${id}&password=${password}
+      });
+
+      document.getElementById("message").innerText = await response.text();
+    }
+
+    async function loginUser() {
+      let id = document.getElementById("loginID").value;
+      let password = document.getElementById("loginPass").value;
+
+      let response = await fetch("http://localhost:8080/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: id=${id}&password=${password}
+      });
+
+      document.getElementById("message").innerText = await response.text();
+    }
+  </script>
+</body>
+</html>
